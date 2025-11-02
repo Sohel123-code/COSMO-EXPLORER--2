@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Technology & Future Concepts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/3212/3212608.png">
+    <style>
+        
+        :root {
+            /* Color Palette */
+            --space-black: #00000a;
+            --space-dark: #07071a;
+            --space-blue: #0f0f35;
+            --neon-blue: #33ccff;
+            --neon-purple: #ff66ff;
+            --neon-pink: #ff3366;
+            --neon-green: #66ff99;
+            --text-light: #ffffff;
+            --text-dim: #b0b0d0;
+            
+            /* Glassmorphism */
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-blur: 10px;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            
+            /* Layout */
+            --section-padding: 8rem 2rem;
+            --container-max-width: 1400px;
+            --card-border-radius: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--space-black), var(--space-dark));
+            background-image: url(background.jpg);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-light);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 10, 0.7);
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 8s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(15, 15, 53, 0.9);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 5px rgba(51, 204, 255, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link:hover {
+            color: var(--text-light);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--neon-blue);
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Home Button */
+        .home-btn {
+            background: rgba(51, 204, 255, 0.1);
+            color: var(--neon-blue);
+            border: 1px solid var(--neon-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .home-btn:hover {
+            background: rgba(51, 204, 255, 0.2);
+            box-shadow: 0 0 10px rgba(51, 204, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(51, 204, 255, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(51, 204, 255, 0.3);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--text-dim);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+            animation: fadeIn 1s ease 1s forwards;
+        }
+
+        .scroll-indicator i {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* New Layout Structure */
+        .main-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Sections */
+        .section {
+            padding: var(--section-padding);
+            position: relative;
+        }
+
+        /* Enhanced Section Title with Pulsating Neon Glow */
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--neon-blue);
+            text-shadow: 0 0 8px rgba(51, 204, 255, 0.2);
+            /* New pulsating glow effect */
+            animation: neonPulse 3s infinite alternate;
+            position: relative;
+        }
+
+        @keyframes neonPulse {
+            0% {
+                text-shadow: 0 0 8px rgba(51, 204, 255, 0.2),
+                             0 0 15px rgba(51, 204, 255, 0.2),
+                             0 0 20px rgba(51, 204, 255, 0.2);
+            }
+            100% {
+                text-shadow: 0 0 10px rgba(51, 204, 255, 0.5),
+                             0 0 20px rgba(51, 204, 255, 0.4),
+                             0 0 30px rgba(51, 204, 255, 0.3);
+            }
+        }
+
+        /* Enhanced Tech Cards Layout */
+        .tech-cards-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+        }
+
+        /* Enhanced Tech Card with Animated Border Glow */
+        .tech-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border-radius: var(--card-border-radius);
+            padding: 3rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            /* New animated border effect */
+            animation: borderGlow 4s infinite alternate;
+        }
+
+        @keyframes borderGlow {
+            0% {
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4),
+                            0 0 0 1px rgba(51, 204, 255, 0.1);
+            }
+            100% {
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4),
+                            0 0 0 1px rgba(51, 204, 255, 0.3),
+                            0 0 10px rgba(51, 204, 255, 0.2);
+            }
+        }
+
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(51, 204, 255, 0.05), rgba(255, 102, 255, 0.05));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        /* Enhanced hover effect for tech cards */
+        .tech-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), 
+                        0 0 20px rgba(51, 204, 255, 0.3),
+                        0 0 0 2px rgba(51, 204, 255, 0.4);
+            animation: none; /* Disable the base animation on hover */
+        }
+
+        .tech-card:hover::before {
+            opacity: 1;
+        }
+
+        /* New Card Layout */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2.5rem;
+            gap: 2rem;
+        }
+
+        .card-title-section {
+            flex: 1;
+        }
+
+        /* Enhanced Card Title with Neon Glow */
+        .card-title {
+            font-size: 2.5rem;
+            color: var(--neon-blue);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 8px rgba(51, 204, 255, 0.3);
+            line-height: 1.2;
+            /* New neon glow effect */
+            animation: titleGlow 4s infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% {
+                text-shadow: 0 0 5px rgba(51, 204, 255, 0.3),
+                             0 0 10px rgba(51, 204, 255, 0.2);
+            }
+            100% {
+                text-shadow: 0 0 8px rgba(51, 204, 255, 0.5),
+                             0 0 15px rgba(51, 204, 255, 0.3),
+                             0 0 20px rgba(51, 204, 255, 0.2);
+            }
+        }
+
+        .card-subtitle {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-section {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .circular-progress {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin-bottom: 1rem;
+        }
+
+        .circular-progress svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .circular-progress-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.1);
+            stroke-width: 8;
+        }
+
+        .circular-progress-fill {
+            fill: none;
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 314;
+            stroke-dashoffset: 314;
+            transition: stroke-dashoffset 1.5s ease;
+        }
+
+        .progress-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-light);
+        }
+
+        .progress-label {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            text-align: center;
+        }
+
+        /* Card Content Grid */
+        .card-content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .media-section {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .card-image-container {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 350px;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card-image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .model-placeholder {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.8);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--neon-green);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 3;
+            opacity: 0;
+            border: 1px solid var(--neon-green);
+            text-shadow: 0 0 3px rgba(102, 255, 153, 0.5);
+        }
+
+        .card-image-container:hover .model-placeholder {
+            opacity: 1;
+        }
+
+        .model-placeholder:hover {
+            background: rgba(0, 0, 0, 0.95);
+            box-shadow: 0 0 15px rgba(102, 255, 153, 0.5);
+        }
+
+        /* Additional Images */
+        .additional-images {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .additional-image-container {
+            border-radius: 12px;
+            overflow: hidden;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .additional-image-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3), 0 0 10px rgba(51, 204, 255, 0.2);
+        }
+
+        .additional-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .additional-image-container:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Content Section */
+        .content-section {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .card-facts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .fact-item {
+            margin-bottom: 1rem;
+        }
+
+        .fact-label {
+            font-weight: 600;
+            color: var(--neon-purple);
+            display: block;
+            margin-bottom: 0.25rem;
+            text-shadow: 0 0 5px rgba(255, 102, 255, 0.2);
+        }
+
+        /* Metrics Dashboard */
+        .metrics-dashboard {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-box {
+            background: rgba(51, 204, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(51, 204, 255, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .metric-box:hover {
+            transform: translateY(-5px);
+            background: rgba(51, 204, 255, 0.15);
+        }
+
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--neon-blue);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 5px rgba(51, 204, 255, 0.3);
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        /* Fun Facts Carousel */
+        .fun-facts {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--neon-pink);
+        }
+
+        .fun-facts h3 {
+            color: var(--neon-pink);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 5px rgba(255, 51, 102, 0.2);
+        }
+
+        .fact-carousel {
+            position: relative;
+            min-height: 80px;
+        }
+
+        .fact-item-carousel {
+            opacity: 0;
+            transform: translateX(20px);
+            transition: opacity 0.5s, transform 0.5s;
+            position: absolute;
+            width: 100%;
+        }
+
+        .fact-item-carousel.active {
+            opacity: 1;
+            transform: translateX(0);
+            position: relative;
+        }
+
+        .fact-item-carousel p {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .fact-item-carousel p::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--neon-pink);
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        .carousel-btn {
+            background: rgba(255, 51, 102, 0.2);
+            border: 1px solid var(--neon-pink);
+            color: var(--neon-pink);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(255, 51, 102, 0.4);
+            box-shadow: 0 0 10px rgba(255, 51, 102, 0.5);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(51, 204, 255, 0.6);
+            border: 3px solid var(--neon-blue);
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            border: 1px solid var(--neon-pink);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: var(--neon-pink);
+            box-shadow: 0 0 10px var(--neon-pink);
+            transform: scale(1.1);
+        }
+
+        /* Counter */
+        .counter {
+            font-weight: bold;
+            color: var(--neon-blue);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .card-content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-facts {
+                grid-template-columns: 1fr;
+            }
+            
+            .metrics-dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-header {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section {
+                padding: 5rem 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .tech-card {
+                padding: 2rem;
+            }
+
+            .progress-section {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .card-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .card-title {
+                font-size: 1.8rem;
+            }
+
+            .main-container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Starfield Background -->
+    <div class="starfield" id="starfield"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">SpaceTech</div>
+            <div class="nav-links">
+                <a href="#propulsion" class="nav-link">Propulsion</a>
+                <a href="#habitats" class="nav-link">Habitats</a>
+                <a href="#robotics" class="nav-link">Robotics</a>
+                <a href="#resources" class="nav-link">Resources</a>
+                <a href="#missions" class="nav-link">Missions</a>
+                <!-- Home Button -->
+                <a href="index.html" class="home-btn">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <h1>Space Technology & Future Concepts</h1>
+        <p>From Rockets to Quantum Drives – The Future of Space Travel</p>
+        <div class="scroll-indicator">
+            <span>Scroll to Explore</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <div class="main-container">
+        <!-- Advanced Propulsion Section -->
+        <section class="section" id="propulsion">
+            <h2 class="section-title">Advanced Propulsion</h2>
+            <div class="tech-cards-container">
+                <div class="tech-card">
+                    <div class="card-header">
+                        <div class="card-title-section">
+                            <h3 class="card-title">Ion Propulsion Systems</h3>
+                            <p class="card-subtitle">Revolutionizing deep space travel with efficient electric propulsion</p>
+                            
+                            <div class="progress-section">
+                                <div class="progress-container">
+                                    <div class="circular-progress">
+                                        <svg>
+                                            <circle class="circular-progress-bg" cx="60" cy="60" r="50"></circle>
+                                            <circle class="circular-progress-fill" cx="60" cy="60" r="50" style="stroke: #66ff99; stroke-dashoffset: 94.2;"></circle>
+                                        </svg>
+                                        <div class="progress-value">70%</div>
+                                    </div>
+                                    <div class="progress-label">Technology Readiness</div>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="circular-progress">
+                                        <svg>
+                                            <circle class="circular-progress-bg" cx="60" cy="60" r="50"></circle>
+                                            <circle class="circular-progress-fill" cx="60" cy="60" r="50" style="stroke: #33ccff; stroke-dashoffset: 157;"></circle>
+                                        </svg>
+                                        <div class="progress-value">5 yrs</div>
+                                    </div>
+                                    <div class="progress-label">Mission Duration</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-content-grid">
+                        <div class="media-section">
+                            <div class="card-image-container">
+                                <img src="WhatsApp Image 2025-10-31 at 21.07.23_93e316a8.jpg" alt="Ion Propulsion System">
+                                <div class="model-placeholder">
+                                    <i class="fas fa-cube"></i>
+                                    <span>View 3D Model</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Additional Images for Propulsion Section -->
+                            <div class="additional-images">
+                                <div class="additional-image-container">
+                                    <img src="WhatsApp Image 2025-11-01 at 00.06.49_ec4ea14b.jpg" alt="Advanced Propulsion Additional Image">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-section">
+                            <div class="card-facts">
+                                <div class="fact-item">
+                                    <span class="fact-label">Purpose:</span>
+                                    Enable efficient long-duration space missions with minimal fuel consumption
+                                </div>
+                                <div class="fact-item">
+                                    <span class="fact-label">How it Works:</span>
+                                    Uses electric fields to accelerate ions to high speeds, creating thrust
+                                </div>
+                                <div class="fact-item">
+                                    <span class="fact-label">Current Status:</span>
+                                    Successfully used in several missions including NASA's Dawn spacecraft
+                                </div>
+                                <div class="fact-item">
+                                    <span class="fact-label">Future Outlook:</span>
+                                    Key technology for deep space exploration and satellite station-keeping
+                                </div>
+                            </div>
+                            
+                            <div class="metrics-dashboard">
+                                <div class="metric-box">
+                                    <div class="metric-value"><span class="counter" data-target="250">0</span> mN</div>
+                                    <div class="metric-label">Thrust</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-value"><span class="counter" data-target="4200">0</span> s</div>
+                                    <div class="metric-label">Specific Impulse</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-value"><span class="counter" data-target="90">0</span>%</div>
+                                    <div class="metric-label">Efficiency</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-value"><span class="counter" data-target="5">0</span> yrs</div>
+                                    <div class="metric-label">Mission Duration</div>
+                                </div>
+                            </div>
+                            
+                            <div class="fun-facts">
+                                <h3>Did you know?</h3>
+                                <div class="fact-carousel">
+                                    <div class="fact-item-carousel active">
+                                        <p>Ion engines can achieve speeds up to 10 times higher than chemical rockets</p>
+                                    </div>
+                                    <div class="fact-item-carousel">
+                                        <p>The Dawn spacecraft's ion propulsion system operated for over 5.5 years</p>
+                                    </div>
+                                    <div class="fact-item-carousel">
+                                        <p>Ion thrusters are so efficient they can run for years on just kilograms of fuel</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-controls">
+                                    <button class="carousel-btn prev-btn">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <button class="carousel-btn next-btn">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Space Habitats Section -->
+        <section class="section" id="habitats">
+            <h2 class="section-title">Space Habitats & Colonization</h2>
+            <div class="tech-cards-container">
+                <div class="tech-card">
+                    <div class="card-header">
+                        <div class="card-title-section">
+                            <h3 class="card-title">O'Neill Cylinders</h3>
+                            <p class="card-subtitle">Self-sustaining space habitats for long-term human settlement</p>
+                            
+                            <div class="progress-section">
+                                <div class="progress-container">
+                                    <div class="circular-progress">
+                                        <svg>
+                                            <circle class="circular-progress-bg" cx="60" cy="60" r="50"></circle>
+                                            <circle class="circular-progress-fill" cx="60" cy="60" r="50" style="stroke: #ffcc00; stroke-dashoffset: 251.2;"></circle>
+                                        </svg>
+                                        <div class="progress-value">20%</div>
+                                    </div>
+                                    <div class="progress-label">Technology Readiness</div>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="circular-progress">
+                                        <svg>
+                                            <circle class="circular-progress-bg" cx="60" cy="60" r="50"></circle>
+                                            <circle class="circular-progress-fill" cx="60" cy="60" r="50" style="stroke: #33ccff; stroke-dashoffset: 0;"></circle>
+                                        </svg>
+                                        <div class="progress-value">1M</div>
+                                    </div>
+                                    <div class="progress-label">Crew Capacity</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-content-grid">
+                        <div class="media-section">
+                            <div class="card-image-container">
+                                <img src="WhatsApp Image 2025-10-31 at 19.43.00_0be1d4a4.jpg" alt="O'Neill Cylinder">
+                                <div class="model-placeholder">
+                                    <i class="fas fa-cube"></i>
+                                    <span>View 3D Model</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Additional Images for Habitats Section -->
+                            <div class="additional-images">
+                                <div class="additional-image-container">
+                                    <img src="WhatsApp Image 2025-11-01 at 00.09.37_ccf716dd.jpg" alt="Space Habitats Additional Image">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-section">
+                            <div class="card-facts">
+                                <div class="fact-item">
+                                    <span class="fact-label">Purpose:</span>
+                                    Create large, self-sustaining space habitats for long-term human settlement
+                                </div>
+                                <div class="fact-item">
+                                    <span class="fact-label">How it Works:</span>
+                                    Rotating cylinders create artificial gravity through centrifugal force
+                                </div>
+                                <div class="fact-item">
+                                    <span class="fact-label">Current Status:</span>
+                                    Conceptual design with ongoing research into construction methods
+                                </div>
+                                <div class="fact-item">
+                                    <span class="fact-label">Future Outlook:</span>
+                                    Potential solution for off-Earth colonization and population expansion
+                                </div>
+                            </div>
+                            
+                            <div class="metrics-dashboard">
+                                <div class="metric-box">
+                                    <div class="metric-value"><span class="counter" data-target="1000000">0</span></div>
+                                    <div class="metric-label">Crew Capacity</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-value"><span class="counter" data-target="8">0</span> km</div>
+                                    <div class="metric-label">Diameter</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-value"><span class="counter" data-target="32">0</span> km</div>
+                                    <div class="metric-label">Length</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-value"><span class="counter" data-target="1">0</span> g</div>
+                                    <div class="metric-label">Artificial Gravity</div>
+                                </div>
+                            </div>
+                            
+                            <div class="fun-facts">
+                                <h3>Did you know?</h3>
+                                <div class="fact-carousel">
+                                    <div class="fact-item-carousel active">
+                                        <p>An O'Neill cylinder could house over <span class="counter" data-target="1000000">0</span> people</p>
+                                    </div>
+                                    <div class="fact-item-carousel">
+                                        <p>The interior would have Earth-like environments with parks and rivers</p>
+                                    </div>
+                                    <div class="fact-item-carousel">
+                                        <p>They could be positioned at Lagrange points for stable orbits</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-controls">
+                                    <button class="carousel-btn prev-btn">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <button class="carousel-btn next-btn">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Additional sections follow the same pattern -->
+        <!-- Robotics & AI Section -->
+        <section class="section" id="robotics">
+            <h2 class="section-title">Robotics & AI in Space</h2>
+            <div class="tech-cards-container">
+                <div class="tech-card">
+                    <div class="card-header">
+                        <div class="card-title-section">
+                            <h3 class="card-title">Autonomous Space Rovers</h3>
+                            <p class="card-subtitle">AI-powered exploration of planetary surfaces</p>
+                            
+                            <div class="progress-section">
+                                <div class="progress-container">
+                                    <div class="circular-progress">
+                                        <svg>
+                                            <circle class="circular-progress-bg" cx="60" cy="60" r="50"></circle>
+                                            <circle class="circular-progress-fill" cx="60" cy="60" r="50" style="stroke: #66ff99; stroke-dashoffset: 62.8;"></circle>
+                                        </svg>
+                                        <div class="progress-value">80%</div>
+                                    </div>
+                                    <div class="progress-label">Technology Readiness</div>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="circular-progress">
+                                        <svg>
+                                            <circle class="circular-progress-bg" cx="60" cy="60" r="50"></circle>
+                                            <circle class="circular-progress-fill" cx="60" cy="60" r="50" style="stroke: #33ccff; stroke-dashoffset: 0;"></circle>
+                                        </svg>
+                                        <div class="progress-value">95%</div>
+                                    </div>
+                                    <div class="progress-label">Autonomy Level</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-content-grid">
+                        <div class="media-section">
+                            <div class="card-image-container">
+                                <img src="rover.jpeg" alt="Autonomous Space Rover">
+                                <div class="model-placeholder">
+                                    <i class="fas fa-cube"></i>
+                                    <span>View 3D Model</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Additional Images for Robotics Section -->
+                            <div class="additional-images">
+                                <div class="additional-image-container">
+                                    <img src="WhatsApp Image 2025-11-01 at 00.11.35_3f2f5de7.jpg" alt="Robotics Additional Image">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-section">
+                            <div class="card-facts">
+                                <div class="fact-item">
+                                    <span class="fact-label">Purpose:</span>
+                                    Explore planetary surfaces with minimal human intervention
+                                </div>
+                                <div class="fact-item">
+                                    <span class="fact-label">How it Works:</span>
+                                    AI navigation systems process terrain data to plan safe paths
+                                </div>
+                                <div class="fact-item">
+                                    <span class="fact-label">Current Status:</span>
+                                    Successfully deployed on Mars with increasing autonomy
+                                </div>
+                                <div class="fact-item">
+                                    <span class="fact-label">Future Outlook:</span>
+                                    Swarms of cooperative robots for large-scale planetary exploration
+                                </div>
+                            </div>
+                            
+                            <div class="metrics-dashboard">
+                                <div class="metric-box">
+                                    <div class="metric-value"><span class="counter" data-target="120">0</span> m/h</div>
+                                    <div class="metric-label">Max Speed</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-value"><span class="counter" data-target="14">0</span> yrs</div>
+                                    <div class="metric-label">Mission Duration</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-value"><span class="counter" data-target="95">0</span>%</div>
+                                    <div class="metric-label">Autonomy Level</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-value"><span class="counter" data-target="7">0</span></div>
+                                    <div class="metric-label">Instruments</div>
+                                </div>
+                            </div>
+                            
+                            <div class="fun-facts">
+                                <h3>Did you know?</h3>
+                                <div class="fact-carousel">
+                                    <div class="fact-item-carousel active">
+                                        <p>NASA's Perseverance rover can drive itself at about <span class="counter" data-target="120">0</span> meters per hour</p>
+                                    </div>
+                                    <div class="fact-item-carousel">
+                                        <p>Some rovers use AI to identify scientifically interesting rocks autonomously</p>
+                                    </div>
+                                    <div class="fact-item-carousel">
+                                        <p>Future rovers might work together like a colony of ants</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-controls">
+                                    <button class="carousel-btn prev-btn">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <button class="carousel-btn next-btn">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Space Resources Section -->
+        <section class="section" id="resources">
+            <h2 class="section-title">Space Resource Utilization</h2>
+            <div class="tech-cards-container">
+                <div class="tech-card">
+                    <div class="card-header">
+                        <div class="card-title-section">
+                            <h3 class="card-title">Asteroid Mining</h3>
+                            <p class="card-subtitle">Harvesting valuable resources from celestial bodies</p>
+                            
+                            <div class="progress-section">
+                                <div class="progress-container">
+                                    <div class="circular-progress">
+                                        <svg>
+                                            <circle class="circular-progress-bg" cx="60" cy="60" r="50"></circle>
+                                            <circle class="circular-progress-fill" cx="60" cy="60" r="50" style="stroke: #ffcc00; stroke-dashoffset: 219.8;"></circle>
+                                        </svg>
+                                        <div class="progress-value">30%</div>
+                                    </div>
+                                    <div class="progress-label">Technology Readiness</div>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="circular-progress">
+                                        <svg>
+                                            <circle class="circular-progress-bg" cx="60" cy="60" r="50"></circle>
+                                            <circle class="circular-progress-fill" cx="60" cy="60" r="50" style="stroke: #33ccff; stroke-dashoffset: 157;"></circle>
+                                        </svg>
+                                        <div class="progress-value">50%</div>
+                                    </div>
+                                    <div class="progress-label">Resource Recovery</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-content-grid">
+                        <div class="media-section">
+                            <div class="card-image-container">
+                                <img src="WhatsApp Image 2025-10-31 at 20.02.06_5ca33374.jpg" alt="Asteroid Mining">
+                                <div class="model-placeholder">
+                                    <i class="fas fa-cube"></i>
+                                    <span>View 3D Model</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Additional Images for Resources Section -->
+                            <div class="additional-images">
+                                <div class="additional-image-container">
+                                    <img src="WhatsApp Image 2025-11-01 at 00.16.06_f25f0712.jpg" alt="Space Resources Additional Image">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-section">
+                            <div class="card-facts">
+                                <div class="fact-item">
+                                    <span class="fact-label">Purpose:</span>
+                                    Extract valuable resources from asteroids for use in space and on Earth
+                                </div>
+                                <div class="fact-item">
+                                    <span class="fact-label">How it Works:</span>
+                                    Spacecraft capture asteroids or mine them in situ for metals and water
+                                </div>
+                                <div class="fact-item">
+                                    <span class="fact-label">Current Status:</span>
+                                    Several companies developing technologies, no commercial operations yet
+                                </div>
+                                <div class="fact-item">
+                                    <span class="fact-label">Future Outlook:</span>
+                                    Could provide materials for space construction and fuel for interplanetary travel
+                                </div>
+                            </div>
+                            
+                            <div class="metrics-dashboard">
+                                <div class="metric-box">
+                                    <div class="metric-value">$<span class="counter" data-target="700">0</span>B</div>
+                                    <div class="metric-label">Asteroid Value</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-value"><span class="counter" data-target="100">0</span> t</div>
+                                    <div class="metric-label">Water Extraction</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-value"><span class="counter" data-target="5">0</span> yrs</div>
+                                    <div class="metric-label">ROI Timeline</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-value"><span class="counter" data-target="50">0</span>%</div>
+                                    <div class="metric-label">Resource Recovery</div>
+                                </div>
+                            </div>
+                            
+                            <div class="fun-facts">
+                                <h3>Did you know?</h3>
+                                <div class="fact-carousel">
+                                    <div class="fact-item-carousel active">
+                                        <p>A single asteroid can contain more platinum than has ever been mined on Earth</p>
+                                    </div>
+                                    <div class="fact-item-carousel">
+                                        <p>Water from asteroids could be split into hydrogen and oxygen for rocket fuel</p>
+                                    </div>
+                                    <div class="fact-item-carousel">
+                                        <p>Some asteroids are worth trillions of dollars in precious metals</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-controls">
+                                    <button class="carousel-btn prev-btn">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <button class="carousel-btn next-btn">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Future Missions Section -->
+        <section class="section" id="missions">
+            <h2 class="section-title">Future Missions & Concepts</h2>
+            <div class="tech-cards-container">
+                <div class="tech-card">
+                    <div class="card-header">
+                        <div class="card-title-section">
+                            <h3 class="card-title">Interstellar Probes</h3>
+                            <p class="card-subtitle">Exploring star systems beyond our solar system</p>
+                            
+                            <div class="progress-section">
+                                <div class="progress-container">
+                                    <div class="circular-progress">
+                                        <svg>
+                                            <circle class="circular-progress-bg" cx="60" cy="60" r="50"></circle>
+                                            <circle class="circular-progress-fill" cx="60" cy="60" r="50" style="stroke: #ff6600; stroke-dashoffset: 266.9;"></circle>
+                                        </svg>
+                                        <div class="progress-value">15%</div>
+                                    </div>
+                                    <div class="progress-label">Technology Readiness</div>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="circular-progress">
+                                        <svg>
+                                            <circle class="circular-progress-bg" cx="60" cy="60" r="50"></circle>
+                                            <circle class="circular-progress-fill" cx="60" cy="60" r="50" style="stroke: #33ccff; stroke-dashoffset: 251.2;"></circle>
+                                        </svg>
+                                        <div class="progress-value">20% c</div>
+                                    </div>
+                                    <div class="progress-label">Target Speed</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-content-grid">
+                        <div class="media-section">
+                            <div class="card-image-container">
+                                <img src="WhatsApp Image 2025-10-31 at 19.50.02_9309e46e.jpg" alt="Interstellar Probe">
+                                <div class="model-placeholder">
+                                    <i class="fas fa-cube"></i>
+                                    <span>View 3D Model</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Additional Images for Missions Section -->
+                            <div class="additional-images">
+                                <div class="additional-image-container">
+                                    <img src="WhatsApp Image 2025-11-01 at 00.18.39_eac538de.jpg" alt="Future Missions Additional Image">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-section">
+                            <div class="card-facts">
+                                <div class="fact-item">
+                                    <span class="fact-label">Purpose:</span>
+                                    Explore star systems beyond our solar system and search for habitable worlds
+                                </div>
+                                <div class="fact-item">
+                                    <span class="fact-label">How it Works:</span>
+                                    Ultra-light spacecraft propelled by laser sails to reach relativistic speeds
+                                </div>
+                                <div class="fact-item">
+                                    <span class="fact-label">Current Status:</span>
+                                    Breakthrough Starshot initiative developing technology for Alpha Centauri mission
+                                </div>
+                                <div class="fact-item">
+                                    <span class="fact-label">Future Outlook:</span>
+                                    First interstellar missions could launch within decades, taking 20+ years to reach target
+                                </div>
+                            </div>
+                            
+                            <div class="metrics-dashboard">
+                                <div class="metric-box">
+                                    <div class="metric-value"><span class="counter" data-target="20">0</span>% c</div>
+                                    <div class="metric-label">Target Speed</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-value"><span class="counter" data-target="20">0</span> yrs</div>
+                                    <div class="metric-label">Travel Time</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-value"><span class="counter" data-target="1">0</span> g</div>
+                                    <div class="metric-label">Gram-scale Probes</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-value"><span class="counter" data-target="100">0</span> GW</div>
+                                    <div class="metric-label">Laser Power</div>
+                                </div>
+                            </div>
+                            
+                            <div class="fun-facts">
+                                <h3>Did you know?</h3>
+                                <div class="fact-carousel">
+                                    <div class="fact-item-carousel active">
+                                        <p>Interstellar probes could reach <span class="counter" data-target="20">0</span>% the speed of light using laser propulsion</p>
+                                    </div>
+                                    <div class="fact-item-carousel">
+                                        <p>They would be so small that thousands could be sent for the cost of one traditional probe</p>
+                                    </div>
+                                    <div class="fact-item-carousel">
+                                        <p>The first target would likely be Proxima Centauri b, an Earth-like exoplanet</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-controls">
+                                    <button class="carousel-btn prev-btn">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <button class="carousel-btn next-btn">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <img id="modalImage" src="" alt="3D Model">
+        </div>
+    </div>
+
+    <script>
+        // JavaScript remains exactly the same as in the previous version
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create starfield
+            createStarfield();
+            
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+                
+                // Update active nav link based on scroll position
+                updateActiveNavLink();
+            });
+            
+            // Smooth scroll for nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Initialize carousels
+            initializeCarousels();
+            
+            // Initialize counters
+            initializeCounters();
+            
+            // Initialize 3D model viewers
+            initializeModelViewers();
+            
+            // Create starfield function
+            function createStarfield() {
+                const starfield = document.getElementById('starfield');
+                const starCount = 200;
+                
+                for (let i = 0; i < starCount; i++) {
+                    const star = document.createElement('div');
+                    star.classList.add('star');
+                    
+                    // Random position
+                    const x = Math.random() * 100;
+                    const y = Math.random() * 100;
+                    
+                    // Random size
+                    const size = Math.random() * 3;
+                    
+                    // Random animation delay
+                    const delay = Math.random() * 8;
+                    
+                    star.style.left = `${x}%`;
+                    star.style.top = `${y}%`;
+                    star.style.width = `${size}px`;
+                    star.style.height = `${size}px`;
+                    star.style.animationDelay = `${delay}s`;
+                    
+                    starfield.appendChild(star);
+                }
+            }
+            
+            // Update active nav link based on scroll position
+            function updateActiveNavLink() {
+                const sections = document.querySelectorAll('.section, .hero');
+                const navLinks = document.querySelectorAll('.nav-link');
+                
+                let currentSection = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    const sectionHeight = section.offsetHeight;
+                    
+                    if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${currentSection}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            
+            // Initialize carousels
+            function initializeCarousels() {
+                const carouselPrevBtns = document.querySelectorAll('.prev-btn');
+                const carouselNextBtns = document.querySelectorAll('.next-btn');
+                
+                carouselPrevBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const carousel = this.closest('.fun-facts').querySelector('.fact-carousel');
+                        navigateCarousel(carousel, -1);
+                    });
+                });
+                
+                carouselNextBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const carousel = this.closest('.fun-facts').querySelector('.fact-carousel');
+                        navigateCarousel(carousel, 1);
+                    });
+                });
+            }
+            
+            // Carousel navigation
+            function navigateCarousel(carousel, direction) {
+                const facts = carousel.querySelectorAll('.fact-item-carousel');
+                let activeIndex = -1;
+                
+                // Find the active fact
+                facts.forEach((fact, index) => {
+                    if (fact.classList.contains('active')) {
+                        activeIndex = index;
+                    }
+                });
+                
+                if (activeIndex === -1) return;
+                
+                // Hide current fact
+                facts[activeIndex].classList.remove('active');
+                
+                // Calculate new index
+                let newIndex = activeIndex + direction;
+                
+                // Correct logic for wrapping around the list
+                if (newIndex < 0) {
+                    newIndex = facts.length - 1;
+                } else if (newIndex >= facts.length) {
+                    newIndex = 0;
+                }
+                
+                // Show new fact
+                facts[newIndex].classList.add('active');
+                
+                // Animate counters in the new fact if any
+                const counter = facts[newIndex].querySelector('.counter');
+                if (counter) {
+                    animateCounter(counter);
+                }
+            }
+            
+            // Initialize counters
+            function initializeCounters() {
+                const counters = document.querySelectorAll('.counter');
+                const circularProgresses = document.querySelectorAll('.circular-progress-fill');
+                
+                // Animate counters when they come into view
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const counter = entry.target;
+                            if (!counter.hasAttribute('data-animated')) {
+                                animateCounter(counter);
+                                counter.setAttribute('data-animated', 'true');
+                            }
+                        }
+                    });
+                }, { threshold: 0.5 });
+                
+                counters.forEach(counter => {
+                    observer.observe(counter);
+                });
+                
+                // Animate circular progress bars
+                circularProgresses.forEach(progress => {
+                    observer.observe(progress);
+                });
+            }
+            
+            // Animate a single counter
+            function animateCounter(counter) {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 1500;
+                const step = target / (duration / 16);
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    counter.textContent = Math.floor(current).toLocaleString();
+                }, 16);
+            }
+            
+            // Initialize 3D model viewers
+            function initializeModelViewers() {
+                const modelPlaceholders = document.querySelectorAll('.model-placeholder');
+                const cardImages = document.querySelectorAll('.card-image-container');
+                const additionalImages = document.querySelectorAll('.additional-image-container');
+                const modal = document.getElementById('imageModal');
+                const modalImage = document.getElementById('modalImage');
+                const closeModal = document.querySelector('.close-modal');
+                
+                // Image click for 3D viewer
+                cardImages.forEach(image => {
+                    image.addEventListener('click', function() {
+                        const imgSrc = this.querySelector('img').src;
+                        show3DImage(imgSrc);
+                    });
+                });
+                
+                // Additional images click
+                additionalImages.forEach(image => {
+                    image.addEventListener('click', function() {
+                        const imgSrc = this.querySelector('img').src;
+                        show3DImage(imgSrc);
+                    });
+                });
+                
+                // 3D Model placeholder interaction
+                modelPlaceholders.forEach(placeholder => {
+                    placeholder.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const imgSrc = this.closest('.card-image-container').querySelector('img').src;
+                        show3DImage(imgSrc);
+                    });
+                });
+                
+                // Close modal
+                closeModal.addEventListener('click', function() {
+                    modal.style.display = 'none';
+                });
+                
+                // Close modal when clicking outside
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+                
+                // Show 3D image modal
+                function show3DImage(imgSrc) {
+                    modalImage.src = imgSrc;
+                    modal.style.display = 'flex';
+                }
+            }
+            
+            // Animate circular progress bars when they come into view
+            const progressObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const progressFill = entry.target;
+                        if (!progressFill.hasAttribute('data-animated')) {
+                            const progressValue = progressFill.parentElement.querySelector('.progress-value').textContent;
+                            
+                            if (progressValue.includes('%')) {
+                                const percentage = parseInt(progressValue);
+                                const offset = 314 - (percentage / 100) * 314;
+                                progressFill.style.strokeDashoffset = offset;
+                            } else if (progressValue.includes('M')) {
+                                progressFill.style.strokeDashoffset = 0;
+                            } else if (progressValue.includes('yrs')) {
+                                const years = parseInt(progressValue);
+                                const maxYears = 10;
+                                const offset = 314 - (years / maxYears) * 314;
+                                progressFill.style.strokeDashoffset = offset;
+                            } else if (progressValue.includes('c')) {
+                                const speed = parseInt(progressValue);
+                                const offset = 314 - (speed / 100) * 314;
+                                progressFill.style.strokeDashoffset = offset;
+                            } else {
+                                progressFill.style.strokeDashoffset = 0;
+                            }
+                            
+                            progressFill.setAttribute('data-animated', 'true');
+                        }
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            document.querySelectorAll('.circular-progress-fill').forEach(progress => {
+                progressObserver.observe(progress);
+            });
+        });
+    </script>
+</body>
+</html>

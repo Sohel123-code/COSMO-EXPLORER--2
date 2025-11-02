@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/3212/3212608.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #0a0e29 url('background.jpg');
+            background-size: cover;
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 14, 41, 0.85);
+            z-index: -1;
+        }
+
+        .home-btn {
+            position: fixed;
+            right: 30px;
+            top: 30px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            color: #ffd700;
+            font-weight: 600;
+            font-size: 16px;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .home-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #ffd700;
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .home-btn {
+                right: 20px;
+                top: 20px;
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 50px;
+            color: #c0c0c0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 280px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            padding: 25px 20px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-title {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: #ffd700;
+        }
+
+        .gallery-desc {
+            font-size: 1rem;
+            color: #ffffff;
+            line-height: 1.5;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .lightbox-info {
+            position: absolute;
+            bottom: -80px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+        }
+
+        .lightbox-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+
+        .lightbox-desc {
+            font-size: 1.1rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .lightbox-fact {
+            font-size: 1rem;
+            color: #c0c0c0;
+            font-style: italic;
+        }
+
+        /* Stars Background Effect */
+        .stars-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.2;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .gallery-container {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2.5rem;
+            }
+
+            .gallery-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .home-btn {
+                right: 20px;
+                top: 20px;
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Stars Background -->
+    <div class="stars-bg" id="starsBg"></div>
+
+    <!-- Home Button -->
+    <a href="index.html" class="home-btn">
+        HOME
+    </a>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <h1 class="page-title">COSMIC WONDERS GALLERY</h1>
+            <p class="page-subtitle">Explore the breathtaking beauty of our universe through these stunning celestial
+                images captured by telescopes and space missions.</p>
+
+            <div class="gallery-container">
+                <!-- Gallery items will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightboxClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <img src="" alt="" class="lightbox-img" id="lightboxImg">
+            <div class="lightbox-info">
+                <h2 class="lightbox-title" id="lightboxTitle"></h2>
+                <p class="lightbox-desc" id="lightboxDesc"></p>
+                <p class="lightbox-fact" id="lightboxFact"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Gallery data
+        const galleryItems = [
+            {
+                title: "Orion Nebula",
+                description: "A stellar nursery located 1,344 light-years away",
+                image: "orion.jpg",
+                fact: "The Orion Nebula is one of the brightest nebulae and is visible to the naked eye in the night sky."
+            },
+            {
+                title: "Andromeda Galaxy",
+                description: "Our nearest spiral galaxy neighbor",
+                image: "andromeda.webp",
+                fact: "Andromeda is on a collision course with our Milky Way and will merge in about 4.5 billion years."
+            },
+            {
+                title: "Pillars of Creation",
+                description: "Elephant trunks of interstellar gas and dust",
+                image: "pillar.jpg",
+                fact: "These pillars are part of the Eagle Nebula and are actively forming new stars within their structures."
+            },
+            {
+                title: "Crab Nebula",
+                description: "Remnant of a supernova explosion",
+                image: "crab.jpeg",
+                fact: "The Crab Nebula is the result of a supernova that was observed and recorded by Chinese astronomers in 1054 AD."
+            },
+            {
+                title: "Carina Nebula",
+                description: "Home to massive stars and stellar nurseries",
+                image: "carina.jpeg",
+                fact: "The Carina Nebula contains some of the most massive and luminous stars known in our galaxy."
+            },
+            {
+                title: "Helix Nebula",
+                description: "One of the closest planetary nebulae to Earth",
+                image: "helix.jpg",
+                fact: "The Helix Nebula is often called the 'Eye of God' due to its resemblance to a giant eye staring back from space."
+            },
+            {
+                title: "Whirlpool Galaxy",
+                description: "A classic grand-design spiral galaxy",
+                image: "whirpul.jpg",
+                fact: "The Whirlpool Galaxy was the first celestial object to be identified as having a spiral structure."
+            },
+            {
+                title: "Ring Nebula",
+                description: "A classic example of a planetary nebula",
+                image: "ring.jpeg",
+                fact: "The Ring Nebula is composed of gas expelled by a dying star that was once similar to our Sun."
+            },
+            {
+                title: "Sombrero Galaxy",
+                description: "Notable for its bright nucleus and large central bulge",
+                image: "sombrero.jpg",
+                fact: "The Sombrero Galaxy contains a supermassive black hole at its center, one of the most massive known."
+            },
+            {
+                title: "Tarantula Nebula",
+                description: "The most active star-forming region in our galactic neighborhood",
+                image: "tarantula.jpg",
+                fact: "If the Tarantula Nebula were as close to Earth as the Orion Nebula, it would cast shadows at night."
+            },
+            {
+                title: "Black Eye Galaxy",
+                description: "Notable for its dark band of dust",
+                image: "blackeye.jpeg",
+                fact: "The dark band of dust that gives the Black Eye Galaxy its name is the result of a collision with a smaller galaxy."
+            },
+            {
+                title: "Triangulum Galaxy",
+                description: "Third-largest member of the Local Group",
+                image: "triangulam.webp",
+                fact: "The Triangulum Galaxy is the most distant object visible to the naked eye under good conditions."
+            },
+            {
+                title: "Lagoon Nebula",
+                description: "A giant interstellar cloud in the constellation Sagittarius",
+                image: "lagoon.jpeg",
+                fact: "The Lagoon Nebula contains several Bok globules - dark, collapsing clouds of protostellar material."
+            },
+            {
+                title: "Omega Nebula",
+                description: "An H II region in the constellation Sagittarius",
+                image: "omega.jpg",
+                fact: "The Omega Nebula is one of the youngest and most active star-forming regions in our galaxy."
+            },
+            {
+                title: "Rosette Nebula",
+                description: "A circular H II region near one end of a giant molecular cloud",
+                image: "rosette.jpg",
+                fact: "The Rosette Nebula spans about 130 light years across and contains enough material to make about 10,000 stars like our Sun."
+            },
+            {
+                title: "Cat's Eye Nebula",
+                description: "A planetary nebula in the northern constellation of Draco",
+                image: "catseye.jpeg",
+                fact: "The Cat's Eye Nebula is one of the most complex planetary nebulae known, with intricate patterns suggesting multiple ejection events."
+            },
+            {
+                title: "Eagle Nebula",
+                description: "Home of the famous Pillars of Creation",
+                image: "eagle.jpg",
+                fact: "The Eagle Nebula is part of a diffuse emission nebula, or H II region, and is actively forming new stars."
+            },
+            {
+                title: "Butterfly Nebula",
+                description: "A bipolar planetary nebula in the constellation Scorpius",
+                image: "butterfly.jpeg",
+                fact: "The Butterfly Nebula's wings are made of gas heated to more than 36,000°F (20,000°C) and moving at 600,000 mph (1 million km/h)."
+            },
+            {
+                title: "Horsehead Nebula",
+                description: "A dark nebula in the constellation Orion",
+                image: "horsehead.jpg",
+                fact: "The Horsehead Nebula is a well-known cosmic cloud that is opaque at visible wavelengths due to thick dust blocking the light behind it."
+            },
+            {
+                title: "Veil Nebula",
+                description: "A cloud of heated and ionized gas and dust in the constellation Cygnus",
+                image: "veil.jpeg",
+                fact: "The Veil Nebula is the visible portion of the nearby Cygnus Loop, a supernova remnant formed approximately 10,000 years ago."
+            },
+            {
+                title: "Milky Way Core",
+                description: "The central region of our home galaxy",
+                image: "milky.jpeg",
+                fact: "The Milky Way's center contains a supermassive black hole called Sagittarius A* with 4 million times the mass of our Sun."
+            }
+        ];
+
+        // Initialize the gallery
+        document.addEventListener('DOMContentLoaded', function () {
+            createStars();
+            renderGallery();
+            setupLightbox();
+        });
+
+        // Create twinkling stars in the background
+        function createStars() {
+            const starsBg = document.getElementById('starsBg');
+            const starCount = 150;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+
+                // Random position
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+
+                // Random size
+                const size = Math.random() * 3;
+
+                // Random animation delay
+                const delay = Math.random() * 5;
+
+                star.style.left = `${left}%`;
+                star.style.top = `${top}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.animationDelay = `${delay}s`;
+
+                starsBg.appendChild(star);
+            }
+        }
+
+        // Render gallery
+        function renderGallery() {
+            const container = document.querySelector('.gallery-container');
+
+            galleryItems.forEach(item => {
+                const galleryItem = document.createElement('div');
+                galleryItem.classList.add('gallery-item');
+                galleryItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">${item.title}</h3>
+                        <p class="gallery-desc">${item.description}</p>
+                    </div>
+                `;
+
+                galleryItem.addEventListener('click', () => {
+                    openLightbox(item);
+                });
+
+                container.appendChild(galleryItem);
+            });
+        }
+
+        // Setup lightbox
+        function setupLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxTitle = document.getElementById('lightboxTitle');
+            const lightboxDesc = document.getElementById('lightboxDesc');
+            const lightboxFact = document.getElementById('lightboxFact');
+            const lightboxClose = document.getElementById('lightboxClose');
+
+            lightboxClose.addEventListener('click', () => {
+                lightbox.classList.remove('active');
+            });
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    lightbox.classList.remove('active');
+                }
+            });
+
+            // Close with Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    lightbox.classList.remove('active');
+                }
+            });
+        }
+
+        // Open lightbox
+        function openLightbox(item) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxTitle = document.getElementById('lightboxTitle');
+            const lightboxDesc = document.getElementById('lightboxDesc');
+            const lightboxFact = document.getElementById('lightboxFact');
+
+            lightboxImg.src = item.image;
+            lightboxImg.alt = item.title;
+            lightboxTitle.textContent = item.title;
+            lightboxDesc.textContent = item.description;
+            lightboxFact.textContent = item.fact;
+
+            lightbox.classList.add('active');
+        }
+    </script>
+</body>
+
+</html>
